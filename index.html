@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Planner 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- MOBILE TOPBAR -->
+<div class="mob-topbar" id="mob-topbar">
+  <button class="hamburger" onclick="toggleDrawer()">
+    <svg width="22" height="22" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <span class="mob-topbar-title" id="mob-topbar-title">Mi Planner</span>
+  <div style="width:30px"></div>
+</div>
+
+<!-- MOBILE DRAWER -->
+<div class="mob-drawer-overlay" id="mob-overlay" onclick="toggleDrawer(false)"></div>
+<div class="mob-drawer" id="mob-drawer">
+  <div class="mob-drawer-top">
+    <div class="mob-drawer-name" id="drawer-nombre">Mi Planner</div>
+    <div class="mob-drawer-sub" id="drawer-fecha-mob"></div>
+  </div>
+  <div class="mob-drawer-body">
+    <div class="mob-nav-section">Principal</div>
+    <div class="mob-nav-item active" onclick="goToMob('dashboard','Mi Planner',this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></div>
+    <div class="mob-nav-item" onclick="goToMob('diario','Diario',this)">
+      <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Diario</span></div>
+    <div class="mob-nav-item" onclick="goToMob('semanal','Semanal',this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Semanal</span></div>
+    <div class="mob-nav-item" onclick="goToMob('mes','Mes',this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/></svg><span>Mes</span></div>
+    <div class="mob-nav-section">Finanzas</div>
+    <div class="mob-nav-item" onclick="goToMob('finanzas','Ingresos',this)">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Ingresos</span></div>
+    <div class="mob-nav-item" onclick="goToMob('deudas','Deudas',this)">
+      <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span>Deudas</span></div>
+    <div class="mob-nav-item" onclick="goToMob('compras','Lista de compras',this)">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Lista de compras</span></div>
+    <div class="mob-nav-item" onclick="goToMob('ahorros','Mis Ahorros',this)">
+      <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span>Mis Ahorros</span></div>
+    <div class="mob-nav-item" onclick="goToMob('config','Configuración',this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg><span>Configuración</span></div>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mob-bottomnav">
+  <button class="bnav active" id="bn-dash" onclick="goToMob('dashboard','Mi Planner');setBottomActive('bn-dash')">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span class="bnav-lbl">Inicio</span></button>
+  <button class="bnav" id="bn-diario" onclick="goToMob('diario','Diario');setBottomActive('bn-diario')">
+    <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span class="bnav-lbl">Diario</span></button>
+  <button class="bnav" id="bn-fin" onclick="goToMob('finanzas','Ingresos');setBottomActive('bn-fin')">
+    <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    <span class="bnav-lbl">Finanzas</span></button>
+  <button class="bnav" id="bn-deudas" onclick="goToMob('deudas','Deudas');setBottomActive('bn-deudas')">
+    <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    <span class="bnav-lbl">Deudas</span></button>
+  <button class="bnav" id="bn-ah" onclick="goToMob('ahorros','Mis Ahorros');setBottomActive('bn-ah')">
+    <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    <span class="bnav-lbl">Ahorros</span></button>
+</div>
+
+<!-- PC LAYOUT -->
+<div class="layout">
+  <!-- SIDEBAR PC -->
+  <div class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo" id="dash-titulo">Mi Planner 2026</div>
+      <div class="sidebar-date" id="sidebar-date"></div>
+    </div>
+    <div class="sidebar-body">
+      <div class="nav-section">Principal</div>
+      <div class="nav-item active" onclick="goTo('dashboard',this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span class="nav-label">Dashboard</span></div>
+      <div class="nav-item" onclick="goTo('diario',this)">
+        <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span class="nav-label">Diario</span></div>
+      <div class="nav-item" onclick="goTo('semanal',this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="nav-label">Semanal</span></div>
+      <div class="nav-item" onclick="goTo('mes',this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/></svg>
+        <span class="nav-label">Mes</span></div>
+      <div class="nav-section">Finanzas</div>
+      <div class="nav-item" onclick="goTo('finanzas',this)">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span class="nav-label">Ingresos</span></div>
+      <div class="nav-item" onclick="goTo('deudas',this)">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <span class="nav-label">Deudas</span></div>
+      <div class="nav-item" onclick="goTo('compras',this)">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="nav-label">Lista compras</span></div>
+      <div class="nav-item" onclick="goTo('ahorros',this)">
+        <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <span class="nav-label">Mis Ahorros</span></div>
+      <div class="nav-item" onclick="goTo('config',this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        <span class="nav-label">Configuración</span></div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="page active">
+      <p class="page-title" id="dash-titulo2">Mi Planner</p>
+      <p class="page-sub" id="dash-fecha"></p>
+      <div class="hero"><div class="hero-lbl">Saldo disponible</div><div class="hero-val" id="dash-saldo">$0</div><div class="hero-sub">Ingresos − Egresos acumulado</div></div>
+      <div class="cards" id="dash-cards"></div>
+      <div class="prog-box"><div class="prog-header"><span class="prog-title">Progreso del día</span><span class="prog-pct" id="dash-pct">0%</span></div><div class="prog-track"><div class="prog-fill" id="dash-bar" style="width:0%"></div></div></div>
+      <div class="two-col">
+        <div class="box"><div class="box-title"><span id="cal-mes"></span></div><div class="cal-grid" id="cal-grid"></div><p class="hint" style="margin-top:8px">Toca un día para agregar eventos</p></div>
+        <div class="box"><div class="box-title">Hábitos semanales</div><div id="dash-habitos"></div></div>
+      </div>
+      <div class="two-col">
+        <div class="box"><div class="box-title">Ingresos por mes</div><div class="chart-bars" id="dash-chart"></div></div>
+        <div class="box"><div class="box-title">Meta mensual</div>
+          <div style="display:flex;align-items:center;gap:16px;margin-top:8px">
+            <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="none" stroke="#e0e7ff" stroke-width="10"/><circle id="donut-arc" cx="40" cy="40" r="28" fill="none" stroke="var(--p)" stroke-width="10" stroke-dasharray="176" stroke-dashoffset="176" stroke-linecap="round" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .8s"/><text id="donut-txt" x="40" y="45" text-anchor="middle" font-family="Inter,system-ui" font-size="13" fill="#111827" font-weight="700">0%</text></svg>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px"><div style="width:8px;height:8px;border-radius:50%;background:var(--p)"></div><span id="leg-ing">$0</span></div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px"><div style="width:8px;height:8px;border-radius:50%;background:#e0e7ff;border:1px solid var(--pm)"></div><span id="leg-falt">$0</span></div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px"><div style="width:8px;height:8px;border-radius:50%;background:var(--g)"></div><span id="leg-meta">Sin meta</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIARIO -->
+    <div id="diario" class="page">
+      <p class="page-title">Diario</p>
+      <p class="page-sub" id="diario-fecha"></p>
+      <div class="cards" id="diario-cards"></div>
+      <div class="prog-box"><div class="prog-header"><span class="prog-title">Progreso del día</span><span class="prog-pct" id="diario-pct">0%</span></div><div class="prog-track"><div class="prog-fill" id="diario-bar" style="width:0%"></div></div></div>
+      <div class="box"><div class="todo-header"><span class="box-title" style="margin:0">Tareas de hoy</span><button class="btn" onclick="openModal('modal-tarea')">+ Nueva tarea</button></div><div id="todo-list"></div></div>
+    </div>
+
+    <!-- SEMANAL -->
+    <div id="semanal" class="page">
+      <p class="page-title">Planner Semanal</p>
+      <p class="page-sub" id="semana-label"></p>
+      <div id="semanal-wrap"></div>
+    </div>
+
+    <!-- FINANZAS -->
+    <div id="finanzas" class="page">
+      <p class="page-title">Tracker de Ingresos</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <p class="page-sub" id="fin-sub" style="margin:0"></p>
+        <div class="mes-sel-wrap">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <select id="fin-mes-sel" onchange="cambiarMes(this.value)"></select>
+        </div>
+      </div>
+      <div id="fin-hero"></div>
+      <div class="cards" id="fin-cards"></div>
+      <div class="top-action">
+        <button class="btn-green" onclick="openModal('modal-ingreso')">+ Ingreso</button>
+        <button class="btn-red" onclick="openModal('modal-egreso')">+ Egreso</button>
+        <button class="btn-sim" onclick="abrirSim()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/></svg>
+        </button>
+        <button class="btn-notas" id="btn-notas" onclick="abrirNotas()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="btn-notas-lbl">Notas</span>
+          <span class="nota-dot" id="nota-dot"></span>
+        </button>
+      </div>
+      <div class="fin-table"><table><thead><tr><th>Fecha</th><th>Descripción</th><th>Tipo</th><th>Categoría</th><th>Método</th><th>Monto</th><th></th></tr></thead><tbody id="fin-tbody"></tbody></table></div>
+    </div>
+
+    <!-- DEUDAS -->
+    <div id="deudas" class="page">
+      <p class="page-title">Tracker de Deudas</p>
+      <p class="page-sub" id="deu-sub"></p>
+      <div class="cards cards-3" id="deu-cards"></div>
+      <div class="top-action"><button class="btn" onclick="openModal('modal-deuda')">+ Nueva deuda</button></div>
+      <div id="deudas-list"></div>
+    </div>
+
+    <!-- MES -->
+    <div id="mes" class="page">
+      <p class="page-title">Vista del Mes</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <button class="btn btn-sm" onclick="cambiarMesCal(-1)">← Anterior</button>
+        <span id="mes-titulo" style="font-size:15px;font-weight:600;color:var(--t)"></span>
+        <button class="btn btn-sm" onclick="cambiarMesCal(1)">Siguiente →</button>
+      </div>
+      <div class="mes-header-grid" id="mes-header-grid"></div>
+      <div class="mes-grid" id="mes-grid"></div>
+    </div>
+
+    <!-- COMPRAS -->
+    <div id="compras" class="page">
+      <p class="page-title">Lista de compras</p>
+      <p class="page-sub">Lo que quieres conseguir</p>
+      <button class="btn" style="width:100%;margin-bottom:16px;padding:12px" onclick="openModal('modal-compra')">+ Agregar item</button>
+      <div style="font-size:10px;font-weight:600;color:var(--m);text-transform:uppercase;margin-bottom:8px">Por comprar</div>
+      <div id="compras-pendientes"></div>
+      <div style="font-size:10px;font-weight:600;color:var(--m);text-transform:uppercase;margin:14px 0 8px">Ya compré</div>
+      <div id="compras-comprados"></div>
+    </div>
+
+    <!-- AHORROS -->
+    <div id="ahorros" class="page">
+      <p class="page-title">Mis Ahorros</p>
+      <p class="page-sub">Metas de ahorro</p>
+      <button class="btn" style="width:100%;margin-bottom:16px;padding:12px" onclick="openModal('modal-ahorro')">+ Nueva meta de ahorro</button>
+      <div id="ahorros-list"></div>
+    </div>
+
+    <!-- CONFIG -->
+    <div id="config" class="page">
+      <p class="page-title">Configuración</p>
+      <p class="page-sub">Personaliza tu planner</p>
+      <div class="cfg-section"><div class="cfg-title">Meta de ingresos mensual</div><div class="meta-row"><input type="text" id="cfg-meta" placeholder="Ej: 2.500.000" oninput="fmtInput(this)"><button class="btn" onclick="guardarMeta()">Guardar</button></div><p class="hint" id="cfg-meta-txt">Sin meta definida</p></div>
+      <div class="cfg-section"><div class="cfg-title">Mis hábitos</div><div id="cfg-habitos-list"></div><div class="add-hab" style="margin-top:10px"><input type="text" id="cfg-nuevo-habito" placeholder="Ej: Meditación"><button class="btn" onclick="agregarHabito()">+ Agregar</button></div></div>
+      <div class="cfg-section"><div class="cfg-title">Nombre del planner</div><div class="meta-row"><input type="text" id="cfg-nombre" placeholder="Mi Planner 2026"><button class="btn" onclick="guardarNombre()">Guardar</button></div></div>
+      <div class="cfg-section" style="border-color:#fecaca"><div class="cfg-title" style="color:var(--r)">Zona peligrosa</div><p style="font-size:12px;color:var(--m);margin-bottom:12px">Estas acciones no se pueden deshacer.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" style="background:var(--rl);color:var(--r)" onclick="confirm('¿Borrar tareas?')&&(D.tareas=[],renderDash(),renderDiario())">Borrar tareas</button>
+          <button class="btn" style="background:var(--rl);color:var(--r)" onclick="confirm('¿Borrar ingresos?')&&(D.ingresos=[],renderDash(),renderFinanzas())">Borrar ingresos</button>
+          <button class="btn" style="background:var(--rl);color:var(--r)" onclick="confirm('¿Borrar deudas?')&&(D.deudas=[],D.pagos=[],renderDash(),renderDeudas())">Borrar deudas</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- ===== MODALES ===== -->
+<div class="modal-bg" id="modal-tarea"><div class="modal">
+  <div class="modal-title">Nueva tarea</div>
+  <div class="form-group"><label class="form-label">Tarea *</label><input type="text" id="t-nombre" placeholder="Ej: Revisar correos"></div>
+  <div class="form-group"><label class="form-label">Categoría</label><select id="t-cat"><option>Trabajo</option><option>Personal</option><option>Negocio</option><option>Estudio</option><option>Casa</option><option>Otros</option></select></div>
+  <div class="form-group"><label class="form-label">Prioridad</label><select id="t-pri"><option value="Alta">Alta</option><option value="Media" selected>Media</option><option value="Baja">Baja</option></select></div>
+  <div class="form-group"><label class="form-label">Fecha límite (opcional)</label><input type="date" id="t-fecha"></div>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeModal('modal-tarea')">Cancelar</button><button class="btn" onclick="guardarTarea()">Guardar</button></div>
+</div></div>
+
+<div class="modal-bg" id="modal-ingreso"><div class="modal">
+  <div class="modal-title">Registrar ingreso</div>
+  <div class="form-group"><label class="form-label">Descripción *</label><input type="text" id="i-desc" placeholder="Ej: Sueldo del mes"></div>
+  <div class="form-group"><label class="form-label">Monto ($) *</label><input type="text" id="i-monto" placeholder="Ej: 2.000.000" oninput="fmtInput(this)"></div>
+  <div class="form-group"><label class="form-label">Categoría</label><select id="i-cat"><option>Trabajo</option><option>Negocio</option><option>Sueldo</option><option>Inversiones</option><option>Otros</option></select></div>
+  <div class="form-group"><label class="form-label">Método</label><select id="i-met"><option>Banco</option><option>Efectivo</option><option>Nequi</option><option>Otros</option></select></div>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeModal('modal-ingreso')">Cancelar</button><button class="btn" onclick="guardarIngreso()">Guardar</button></div>
+</div></div>
+
+<div class="modal-bg" id="modal-egreso"><div class="modal">
+  <div class="modal-title">Registrar egreso</div>
+  <div class="form-group"><label class="form-label">Descripción *</label><input type="text" id="e-desc" placeholder="Ej: Servicios públicos"></div>
+  <div class="form-group"><label class="form-label">Monto ($) *</label><input type="text" id="e-monto" placeholder="Ej: 150.000" oninput="fmtInput(this)"></div>
+  <div class="form-group"><label class="form-label">Categoría</label><select id="e-cat"><option>Personal</option><option>Casa</option><option>Trabajo</option><option>Negocio</option><option>Otros</option></select></div>
+  <div class="form-group"><label class="form-label">Método</label><select id="e-met"><option>Banco</option><option>Efectivo</option><option>Nequi</option><option>Otros</option></select></div>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeModal('modal-egreso')">Cancelar</button><button class="btn btn-red" onclick="guardarEgreso()">Guardar egreso</button></div>
+</div></div>
+
+<div class="modal-bg" id="modal-deuda"><div class="modal">
+  <div class="modal-title">Nueva deuda</div>
+  <div class="form-group"><label class="form-label">Acreedor *</label><input type="text" id="d-nombre" placeholder="Ej: Banco, Familiar"></div>
+  <div class="form-group"><label class="form-label">Descripción</label><input type="text" id="d-desc" placeholder="Ej: Crédito personal"></div>
+  <div class="form-group"><label class="form-label">Total ($) *</label><input type="text" id="d-total" placeholder="Ej: 2.000.000" oninput="fmtInput(this)"></div>
+  <div class="form-group"><label class="form-label">Ya pagué ($)</label><input type="text" id="d-pagado" placeholder="0" oninput="fmtInput(this)"></div>
+  <div class="form-group"><label class="form-label">Próximo pago</label><input type="date" id="d-fecha"></div>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeModal('modal-deuda')">Cancelar</button><button class="btn" onclick="guardarDeuda()">Guardar</button></div>
+</div></div>
+
+<div class="modal-bg" id="modal-pago"><div class="modal">
+  <div class="modal-title">Registrar pago</div>
+  <div class="form-group"><label class="form-label">Monto ($) *</label><input type="text" id="p-monto" placeholder="Ej: 250.000" oninput="fmtInput(this)"></div>
+  <input type="hidden" id="p-idx">
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeModal('modal-pago')">Cancelar</button><button class="btn" onclick="guardarPago()">Registrar</button></div>
+</div></div>
+
+<div class="modal-bg" id="modal-evento"><div class="modal">
+  <div class="modal-title">Eventos del <span id="ev-fecha-txt"></span></div>
+  <div id="ev-lista" style="margin-bottom:14px;max-height:160px;overflow-y:auto"></div>
+  <div class="form-group"><label class="form-label">Agregar evento</label><input type="text" id="ev-texto" placeholder="Ej: Reunión importante" onkeydown="if(event.key==='Enter')guardarEvento()"></div>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeModal('modal-evento')">Cerrar</button><button class="btn" onclick="guardarEvento()">+ Agregar</button></div>
+</div></div>
+
+<div class="modal-bg" id="modal-compra"><div class="modal">
+  <div class="modal-title">Agregar a lista</div>
+  <div class="foto-upload" id="c-foto-zone" onclick="document.getElementById('c-foto-input').click()">
+    <div class="foto-upload-icon">📸</div><div class="foto-upload-text">Toca para agregar foto (opcional)</div>
+    <input type="file" id="c-foto-input" accept="image/*" style="display:none">
+  </div>
+  <div id="c-foto-preview" style="display:none;margin-bottom:10px;text-align:center">
+    <img id="c-foto-img" style="width:80px;height:80px;border-radius:10px;object-fit:cover;border:2px solid var(--b)">
+  </div>
+  <div class="form-group"><label class="form-label">Nombre *</label><input type="text" id="c-nombre" placeholder="Ej: Tenis deportivos"></div>
+  <div class="form-group"><label class="form-label">Emoji</label><input type="text" id="c-emoji" placeholder="🛍️" maxlength="2"></div>
+  <div class="form-group"><label class="form-label">Presupuesto ($)</label><input type="text" id="c-ppto" placeholder="Ej: 250.000" oninput="fmtInput(this)"></div>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeModal('modal-compra')">Cancelar</button><button class="btn" onclick="guardarCompra()">Agregar</button></div>
+</div></div>
+
+<div class="modal-bg" id="modal-marcar"><div class="modal">
+  <div class="modal-title">¿Ya lo compraste?</div>
+  <div class="form-group"><label class="form-label">¿Cuánto costó? ($)</label><input type="text" id="m-total" placeholder="0 si fue gratis" oninput="fmtInput(this)"></div>
+  <div class="form-group"><label class="form-label">Fecha de compra</label><input type="date" id="m-fecha"></div>
+  <p class="hint">Si pones un monto se anotará como egreso automáticamente</p>
+  <input type="hidden" id="m-id">
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeModal('modal-marcar')">Cancelar</button><button class="btn" onclick="marcarComprado()">¡Sí, lo compré!</button></div>
+</div></div>
+
+<div class="modal-bg" id="modal-ahorro"><div class="modal">
+  <div class="modal-title">Nueva meta de ahorro</div>
+  <div class="form-group"><label class="form-label">Nombre *</label><input type="text" id="ah-nombre" placeholder="Ej: Vacaciones, Tenis..."></div>
+  <div class="form-group"><label class="form-label">Descripción</label><input type="text" id="ah-desc" placeholder="Ej: Viaje soñado"></div>
+  <div class="form-group"><label class="form-label">Emoji</label><input type="text" id="ah-emoji" placeholder="✈️" maxlength="2"></div>
+  <div class="form-group"><label class="form-label">Meta ($) *</label><input type="text" id="ah-meta" placeholder="Ej: 500.000" oninput="fmtInput(this)"></div>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeModal('modal-ahorro')">Cancelar</button><button class="btn" onclick="guardarAhorro()">Crear meta</button></div>
+</div></div>
+
+<div class="modal-bg" id="modal-abono"><div class="modal">
+  <div class="modal-title">Agregar abono</div>
+  <input type="hidden" id="ab-id"><input type="hidden" id="ab-nombre">
+  <div class="form-group"><label class="form-label">Monto ($) *</label><input type="text" id="ab-monto" placeholder="Ej: 50.000" oninput="fmtInput(this)"></div>
+  <div style="display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:8px;padding:10px;margin-bottom:12px">
+    <div style="flex:1"><div style="font-size:12px;font-weight:600">Restar de finanzas</div><div style="font-size:10px;color:var(--m)">Anotar como egreso automáticamente</div></div>
+    <input type="checkbox" id="ab-resta" style="width:17px;height:17px;cursor:pointer">
+  </div>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeModal('modal-abono')">Cancelar</button><button class="btn" onclick="guardarAbono()">Guardar</button></div>
+</div></div>
+
+<div class="modal-bg" id="modal-notas"><div class="modal">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <div class="modal-title" style="margin:0">Notas</div>
+    <button class="btn-icon" onclick="closeModal('modal-notas')">✕</button>
+  </div>
+  <div id="notas-lista" style="margin-bottom:14px;max-height:260px;overflow-y:auto"></div>
+  <div style="display:flex;gap:8px">
+    <input type="text" id="nota-inp" placeholder="Escribe una nota..." style="flex:1;font-size:12px;border:1px solid var(--b);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--t);outline:none" onkeydown="if(event.key==='Enter')guardarNota()">
+    <button class="btn" onclick="guardarNota()" style="padding:8px 12px">+</button>
+  </div>
+</div></div>
+
+<div class="modal-bg" id="modal-sim"><div class="modal">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <div class="modal-title" style="margin:0">Simular sueldo</div>
+    <button class="btn-icon" onclick="closeModal('modal-sim')">✕</button>
+  </div>
+  <div class="sim-hero">
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+      <div><div class="sim-lbl">Ingreso</div><div class="sim-val" id="sim-ing">$0</div></div>
+      <div style="text-align:right"><div class="sim-lbl">Gastos</div><div class="sim-val" id="sim-gas">$0</div></div>
+    </div>
+    <div class="sim-queda"><div class="sim-lbl">Te queda</div><div class="sim-queda-val" id="sim-queda">$0</div><div class="sim-barra-track"><div class="sim-barra-fill" id="sim-barra"></div></div><div class="sim-pct" id="sim-pct">0%</div></div>
+    <div class="form-group" style="margin-top:12px;margin-bottom:0"><label class="sim-lbl">Tu ingreso del mes</label><input type="text" id="sim-ing-inp" placeholder="Ej: 2.000.000" oninput="fmtInput(this);simCalc()"></div>
+  </div>
+  <div class="sim-gastos">
+    <div style="font-size:13px;font-weight:600;margin-bottom:10px">Gastos del mes</div>
+    <div id="sim-lista"></div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <input type="text" id="sim-nombre" placeholder="Gasto" style="flex:2;min-width:0;font-size:12px;border:1px solid var(--b);border-radius:8px;padding:7px 8px;background:var(--bg);color:var(--t);outline:none">
+      <input type="text" id="sim-monto-inp" placeholder="Monto" style="flex:1;min-width:0;font-size:12px;border:1px solid var(--b);border-radius:8px;padding:7px 6px;background:var(--bg);color:var(--t);outline:none" oninput="fmtInput(this)">
+      <button class="btn" onclick="simAgregar()" style="flex-shrink:0;padding:7px 10px">+</button>
+    </div>
+  </div>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="simLimpiar()">Limpiar</button><button class="btn" onclick="closeModal('modal-sim')">Cerrar</button></div>
+</div></div>
+
+<!-- CONFIRM -->
+<div class="confirm-bg" id="confirm-bg"><div class="confirm-box">
+  <div class="confirm-icon" id="c-icon">🗑</div>
+  <div class="confirm-title" id="c-title">¿Estás seguro?</div>
+  <div class="confirm-sub" id="c-sub">Esta acción no se puede deshacer</div>
+  <div class="confirm-btns"><button class="confirm-btn confirm-cancel" onclick="closeConfirm()">Cancelar</button><button class="confirm-btn confirm-danger" onclick="okConfirm()">Eliminar</button></div>
+</div></div>
+
+<!-- TOASTS & CELEBRATION -->
+<div class="toasts" id="toasts"></div>
+<div class="celebration" id="celebration" style="display:none"><div class="cel-msg" id="cel-msg"><div class="cel-emoji" id="cel-emoji">🎉</div><div class="cel-title" id="cel-title"></div><div class="cel-sub" id="cel-sub"></div></div></div>
+<div id="anim-monedas" style="display:none;position:fixed;inset:0;z-index:400;pointer-events:none"><div style="position:absolute;bottom:25%;left:50%;transform:translateX(-50%);font-size:70px">🏦</div></div>
+
+<!-- SCRIPTS -->
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/tareas.js"></script>
+<script src="js/finanzas.js"></script>
+<script src="js/otros.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
