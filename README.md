@@ -4,9 +4,9 @@ Planificador personal con vistas de tareas, ingresos, gastos, deudas y metas de 
 
 ## Vista previa
 
-![Mi Planner 2026 — Resumen del mes con datos de ejemplo](vista-previa.svg)
+![Tablero de Financial Planner con calendario, hábitos y resumen financiero](vista-real.png)
 
-Vista ilustrada del software basada en su interfaz, con datos de ejemplo.
+Captura de la interfaz en ejecución con datos de demostración.
 
 [Ver proyecto en línea](https://financial-planner-rho-ecru.vercel.app)
 
